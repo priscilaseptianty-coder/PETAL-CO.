@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useStore } from "../context/StoreContext.jsx";
 
 export default function ContactPage() {
   const { t } = useLanguage();
+  const { settings } = useStore();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -40,29 +42,29 @@ export default function ContactPage() {
           <div className="contact-info-list">
             <div className="contact-info-item">
               <strong>Email</strong>
-              <a href="mailto:hello@petalnco.com">hello@petalnco.com</a>
+              <a href={`mailto:${settings.email}`}>{settings.email}</a>
             </div>
             <div className="contact-info-item">
               <strong>WhatsApp</strong>
               <a
-                href="https://wa.me/6281234567890"
+                href={`https://wa.me/${settings.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                +62 812-3456-7890
+                +{settings.whatsapp}
               </a>
             </div>
             <div className="contact-info-item">
               <strong>SMS</strong>
-              <a href="sms:+6281234567890">+62 812-3456-7890</a>
+              <a href={`sms:${settings.sms}`}>{settings.sms}</a>
             </div>
             <div className="contact-info-item">
               <strong>{t.contact.hours}</strong>
-              <span>{t.contact.hoursValue}</span>
+              <span>{settings.hours || t.contact.hoursValue}</span>
             </div>
             <div className="contact-info-item">
               <strong>{t.contact.studio}</strong>
-              <span>Jakarta Selatan, Indonesia</span>
+              <span>{settings.studio}</span>
             </div>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { products } from "../data/product.js";
+import { useStore } from "../context/StoreContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { getLocalizedProduct } from "../data/localizedContent.js";
 import ProductCard from "../components/ProductCard.jsx";
 import BlogSection from "../components/BlogSection.jsx";
 import Testimonials from "../components/Testimonials.jsx";
@@ -11,7 +12,8 @@ export default function HomePage({
   selectedCategory: externalCategory,
   onSelectCategory: externalSetCategory,
 }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { products, settings } = useStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [internalCategory, setInternalCategory] = useState("all");
   const [heroIndex, setHeroIndex] = useState(0);
@@ -21,10 +23,13 @@ export default function HomePage({
   const setSelectedCategory = externalSetCategory || setInternalCategory;
 
   const heroProducts = products.slice(0, 6);
-  const featuredProduct =
+  const rawFeatured =
     heroProducts.length > 0
       ? heroProducts[heroIndex % heroProducts.length]
       : null;
+  const featuredProduct = rawFeatured
+    ? getLocalizedProduct(rawFeatured, lang)
+    : null;
 
   useEffect(() => {
     if (heroProducts.length <= 1) return;
@@ -38,7 +43,10 @@ export default function HomePage({
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.title.toLowerCase().includes(normalizedQuery);
+    const localized = getLocalizedProduct(product, lang);
+    const matchesSearch =
+      product.title.toLowerCase().includes(normalizedQuery) ||
+      localized.title.toLowerCase().includes(normalizedQuery);
     const matchesCategory =
       selectedCategory === "all" || product.category === selectedCategory;
     return matchesSearch && matchesCategory;
@@ -56,8 +64,10 @@ export default function HomePage({
       <section className="hero-section">
         <div className="hero-content">
           <span className="hero-eyebrow">{t.hero.eyebrow}</span>
-          <h1 className="hero-title">{t.hero.title}</h1>
-          <p className="hero-tagline">{t.hero.tagline}</p>
+          <h1 className="hero-title">{settings.heroTitle || t.hero.title}</h1>
+          <p className="hero-tagline">
+            {settings.heroTagline || t.hero.tagline}
+          </p>
           <button
             type="button"
             className="hero-cta"

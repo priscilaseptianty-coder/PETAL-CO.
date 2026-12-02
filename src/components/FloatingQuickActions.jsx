@@ -1,16 +1,21 @@
 import { Link } from "react-router-dom";
+import { useStore } from "../context/StoreContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 export default function FloatingQuickActions() {
+  const { settings } = useStore();
+  const { t } = useLanguage();
+
   return (
     <div className="floating-actions" aria-label="Quick navigation">
       <a
-        href="https://wa.me/6281234567890"
+        href={`https://wa.me/${settings.whatsapp}`}
         target="_blank"
         rel="noreferrer"
         className="floating-action-btn"
         aria-label="Chat via WhatsApp"
       >
-        <span className="floating-action-label">WhatsApp</span>
+        <span className="floating-action-label">{t.floating.whatsapp}</span>
         <span className="floating-action-icon">
           <svg
             width="20"
@@ -29,7 +34,7 @@ export default function FloatingQuickActions() {
       </a>
 
       <a
-        href="sms:+6281234567890"
+        href={`sms:${settings.sms}`}
         className="floating-action-btn"
         aria-label="Kirim SMS"
       >
@@ -59,7 +64,7 @@ export default function FloatingQuickActions() {
         className="floating-action-btn"
         aria-label="Email"
       >
-        <span className="floating-action-label">Email</span>
+        <span className="floating-action-label">{t.floating.email}</span>
         <span className="floating-action-icon">
           <svg
             width="20"

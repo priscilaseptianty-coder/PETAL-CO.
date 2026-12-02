@@ -89,6 +89,27 @@ export default function Navbar({ brandName = "PETAL & CO.", cartCount }) {
             >
               EN
             </button>
+            <button
+              type="button"
+              className={`lang-btn ${lang === "kr" ? "active" : ""}`}
+              onClick={() => setLang("kr")}
+            >
+              KR
+            </button>
+            <button
+              type="button"
+              className={`lang-btn ${lang === "jp" ? "active" : ""}`}
+              onClick={() => setLang("jp")}
+            >
+              JP
+            </button>
+            <button
+              type="button"
+              className={`lang-btn ${lang === "zh" ? "active" : ""}`}
+              onClick={() => setLang("zh")}
+            >
+              CN
+            </button>
           </div>
 
           <Link

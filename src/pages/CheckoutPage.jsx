@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useStore } from "../context/StoreContext.jsx";
+import { getLocalizedProduct } from "../data/localizedContent.js";
 
 export default function CheckoutPage({ cart, onClearCart }) {
-  const { t, formatPrice } = useLanguage();
+  const { lang, t, formatPrice } = useLanguage();
+  const { recordOrder } = useStore();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -133,14 +136,18 @@ export default function CheckoutPage({ cart, onClearCart }) {
   function handleSubmit(e) {
     e.preventDefault();
     const randomNum = Math.floor(1000 + Math.random() * 9000);
-    setOrderSuccess({
+    const createdOrder = {
       orderId: `ORD-2026-${randomNum}`,
+      date: new Date().toISOString().slice(0, 10),
       customerName: formData.fullName.trim(),
       total,
       items: cart,
       shippingLabel: selectedShipping.label,
       paymentLabel: selectedPayment.label,
-    });
+      status: "Diproses",
+    };
+    setOrderSuccess(createdOrder);
+    recordOrder(createdOrder);
     onClearCart();
   }
 
@@ -298,16 +305,19 @@ export default function CheckoutPage({ cart, onClearCart }) {
           <h2 className="order-summary-title">{t.cart.summaryTitle}</h2>
 
           <ul className="checkout-items-list">
-            {cart.map((item) => (
-              <li key={item.id} className="checkout-summary-item">
-                <span>
-                  {item.title} × {item.quantity}
-                </span>
-                <strong>
-                  {formatPrice(item.price * item.quantity, { decimals: true })}
-                </strong>
-              </li>
-            ))}
+            {cart.map((rawItem) => {
+              const item = getLocalizedProduct(rawItem, lang);
+              return (
+                <li key={item.id} className="checkout-summary-item">
+                  <span>
+                    {item.title} × {item.quantity}
+                  </span>
+                  <strong>
+                    {formatPrice(item.price * item.quantity, { decimals: true })}
+                  </strong>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="summary-rows">

@@ -1,12 +1,15 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { BLOG_ARTICLES } from "../data/blogArticles.js";
+import { useStore } from "../context/StoreContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { getLocalizedArticle } from "../data/localizedContent.js";
 
 export default function ArticleDetailPage() {
   const { id } = useParams();
-  const { t } = useLanguage();
-  const article = BLOG_ARTICLES.find((item) => String(item.id) === id);
+  const { lang, t } = useLanguage();
+  const { articles } = useStore();
+  const rawArticle = articles.find((item) => String(item.id) === id);
+  const article = rawArticle ? getLocalizedArticle(rawArticle, lang) : null;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -25,7 +28,9 @@ export default function ArticleDetailPage() {
     );
   }
 
-  const otherArticles = BLOG_ARTICLES.filter((item) => item.id !== article.id);
+  const otherArticles = articles
+    .filter((item) => item.id !== article.id)
+    .map((item) => getLocalizedArticle(item, lang));
 
   return (
     <main className="catalog-container">
@@ -46,14 +51,14 @@ export default function ArticleDetailPage() {
           </p>
 
           <div className="blog-modal-paragraphs">
-            {article.paragraphs.map((paragraph, idx) => (
+            {(article.paragraphs || []).map((paragraph, idx) => (
               <p key={idx} className="blog-modal-body">
                 {paragraph}
               </p>
             ))}
           </div>
 
-          {article.tips && (
+          {article.tips && article.tips.length > 0 && (
             <div className="blog-modal-tips">
               <strong className="blog-tips-heading">{t.blog.notesTitle}</strong>
               <ul className="blog-tips-list">

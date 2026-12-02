@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { getLocalizedProduct } from "../data/localizedContent.js";
 
 export default function CartPage({ cart, onUpdateQty, onRemove }) {
-  const { t, formatPrice } = useLanguage();
+  const { lang, t, formatPrice } = useLanguage();
 
   if (cart.length === 0) {
     return (
@@ -52,7 +53,8 @@ export default function CartPage({ cart, onUpdateQty, onRemove }) {
 
       <div className="cart-layout">
         <ul className="cart-page-list">
-          {cart.map((item) => {
+          {cart.map((rawItem) => {
+            const item = getLocalizedProduct(rawItem, lang);
             const itemSubtotal = item.price * item.quantity;
             return (
               <li key={item.id} className="cart-item">

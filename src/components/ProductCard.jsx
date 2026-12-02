@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { getLocalizedProduct } from "../data/localizedContent.js";
 
 export default function ProductCard({ product, onAddToCart }) {
-  const { t, formatPrice } = useLanguage();
-  const { id, title, price, stock, thumbnail, category, rating } = product;
+  const { lang, t, formatPrice } = useLanguage();
+  const localized = getLocalizedProduct(product, lang);
+  const { id, title, price, stock, thumbnail, category, rating } = localized;
 
   let stockLabel = t.product.available;
   let badgeClass = "badge--available";

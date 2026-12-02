@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { products } from "../data/product.js";
+import { useStore } from "../context/StoreContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { getLocalizedProduct } from "../data/localizedContent.js";
 
 export default function ProductDetailPage({ onAddToCart }) {
   const { id } = useParams();
-  const { t, formatPrice } = useLanguage();
-  const product = products.find((item) => String(item.id) === id);
+  const { lang, t, formatPrice } = useLanguage();
+  const { products } = useStore();
+  const rawProduct = products.find((item) => String(item.id) === id);
+  const product = rawProduct ? getLocalizedProduct(rawProduct, lang) : null;
 
   const [selectedImage, setSelectedImage] = useState("");
   const [quantity, setQuantity] = useState(1);
