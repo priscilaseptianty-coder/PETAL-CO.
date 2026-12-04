@@ -3711,3 +3711,42 @@ body {
   background-color: var(--blush);
   border-color: var(--dusty-rose);
 }
+
+
+/* Product Detail Specs (Volume, Skin Type, Ingredients, How to Use) */
+.detail-specs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-color: var(--blush);
+  border: 1px solid var(--petal);
+}
+
+.detail-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(221, 162, 183, 0.35);
+}
+
+.detail-spec-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detail-spec-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mauve);
+}
+
+.detail-spec-value {
+  font-size: 0.9rem;
+  color: var(--rose-gray);
+  line-height: 1.55;
+}

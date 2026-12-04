@@ -12,6 +12,10 @@ export default function ProductDetail() {
   const [form, setForm] = useState({
     title: "",
     category: "skincare",
+    volume: "",
+    skinType: "",
+    ingredients: "",
+    howToUse: "",
     price: 0,
     stock: 0,
     rating: 4.8,
@@ -24,6 +28,10 @@ export default function ProductDetail() {
       setForm({
         title: product.title || "",
         category: product.category || "skincare",
+        volume: product.volume || "",
+        skinType: product.skinType || "",
+        ingredients: product.ingredients || "",
+        howToUse: product.howToUse || "",
         price: product.price ?? 0,
         stock: product.stock ?? 0,
         rating: product.rating ?? 4.8,
@@ -197,9 +205,69 @@ export default function ProductDetail() {
             <textarea
               id="edit-desc"
               name="description"
-              rows="4"
+              rows="3"
               className="form-input"
               value={form.description}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label" htmlFor="edit-volume">
+                Ukuran / Volume (ml / g)
+              </label>
+              <input
+                id="edit-volume"
+                name="volume"
+                type="text"
+                className="form-input"
+                placeholder="Contoh: 30 ml"
+                value={form.volume}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label" htmlFor="edit-skintype">
+                Cocok Untuk Tipe Kulit
+              </label>
+              <input
+                id="edit-skintype"
+                name="skinType"
+                type="text"
+                className="form-input"
+                placeholder="Contoh: All Skin Types, Sensitive Skin"
+                value={form.skinType}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="edit-ingredients">
+              Ingredients / Kandungan
+            </label>
+            <textarea
+              id="edit-ingredients"
+              name="ingredients"
+              rows="2"
+              className="form-input"
+              value={form.ingredients}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="edit-how">
+              Cara Pemakaian
+            </label>
+            <textarea
+              id="edit-how"
+              name="howToUse"
+              rows="2"
+              className="form-input"
+              value={form.howToUse}
               onChange={handleChange}
             />
           </div>

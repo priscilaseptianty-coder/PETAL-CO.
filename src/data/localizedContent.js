@@ -523,15 +523,286 @@ const ARTICLE_TRANSLATIONS = {
   },
 };
 
+const PRODUCT_SPECS_TRANSLATIONS = {
+  1: {
+    id: {
+      skinType: "Semua Jenis Kulit, Kulit Sensitif & Dehidrasi",
+      ingredients: "Air Mawar Damask (62%), Niacinamide (5%), Sodium Hyaluronate, Panthenol, Ekstrak Centella Asiatica, Glycerin, Allantoin",
+      howToUse: "Aplikasikan 2–3 tetes ke kulit wajah yang bersih dan agak lembap pagi dan malam hari. Tepuk perlahan hingga meresap sebelum memakai pelembap.",
+    },
+    kr: {
+      skinType: "모든 피부 타입, 민감성 & 속건조 피부",
+      ingredients: "다마스크 장미꽃수(62%), 나이아신아마이드(5%), 소듐하이알루로네이트, 판테놀, 병풀추출물, 글리세린, 알란토인",
+      howToUse: "아침저녁 세안 후 물기가 약간 남은 피부에 2~3방울 떨어뜨려 부드럽게 두드려 흡수시킨 뒤 보습제를 발라주세요.",
+    },
+    jp: {
+      skinType: "すべての肌質、敏感肌・インナードライ肌",
+      ingredients: "ダマスクバラ花水(62%)、ナイアシンアミド(5%)、ヒアルロン酸Na、パンテノール、ツボクサエキス、グリセリン、アラントイン",
+      howToUse: "朝晩の洗顔後、少し湿った清潔な肌に2〜3滴なじませ、指先でやさしくパッティングしてから保湿クリームをご使用ください。",
+    },
+    zh: {
+      skinType: "所有肤质，尤其适合敏感肌与缺水肌",
+      ingredients: "大马士革玫瑰花水(62%)、烟酰胺(5%)、透明质酸钠、泛醇、积雪草提取物、甘油、尿囊素",
+      howToUse: "早晚洁面后，取 2–3 滴涂抹于微湿的肌肤上，轻拍至吸收后再使用面霜。",
+    },
+  },
+  2: {
+    id: {
+      skinType: "Semua Jenis Bibir, Bibir Kering & Pecah-pecah",
+      ingredients: "Dimethicone, Minyak Biji Kamelia (Camellia Japonica), Vitamin E, Ekstrak Shea Butter, Rosehip Oil, Pigmen Mineral",
+      howToUse: "Totolkan di bagian tengah bibir menggunakan aplikator lalu baurkan ke arah luar dengan jari untuk hasil blur lembut. Tambah lapisan untuk warna lebih intens.",
+    },
+    kr: {
+      skinType: "모든 입술 타입, 건조하고 각질이 일어나는 입술",
+      ingredients: "다이메티콘, 동백나무씨오일, 토코페릴아세테이트(비타민E), 시어버터추출물, 로즈힙오일, 미네랄 피그먼트",
+      howToUse: "어플리케이터로 입술 중앙에 톡톡 찍은 뒤 손가락으로 바깥쪽으로 부드럽게 블렌딩해 주세요.",
+    },
+    jp: {
+      skinType: "すべての唇タイプ、乾燥しやすい唇",
+      ingredients: "ジメチコン、ツバキ種子油、酢酸トコフェロール(ビタミンE)、シア脂エキス、ローズヒップ油、ミネラル色素",
+      howToUse: "アプリケーターで唇の中央にのせ、指先で外側へ向かってぼかすように広げてください。重ね塗りで発色を調整できます。",
+    },
+    zh: {
+      skinType: "所有唇部肤质，适合干燥及易起皮双唇",
+      ingredients: "聚二甲基硅氧烷、山茶籽油、维生素E、乳木果油提取物、玫瑰果油、矿物色素",
+      howToUse: "使用刷头点涂于双唇中央，并用指腹向外晕开打造柔雾感；可叠加涂抹提升显色度。",
+    },
+  },
+  3: {
+    id: {
+      skinType: "Kulit Kering, Normal & Sensitif",
+      ingredients: "Aqua, Ekstrak Kernel Oat (Avena Sativa), Ceramide NP, Glycerin, Caprylic/Capric Triglyceride, Coco-Glucoside, Bisabolol",
+      howToUse: "Pijat 1–2 pump ke wajah yang kering atau lembap dengan gerakan memutar selama 30–60 detik, lalu bilas hingga bersih dengan air hangat.",
+    },
+    kr: {
+      skinType: "건성, 중성 & 민감성 피부",
+      ingredients: "정제수, 귀리커넬추출물, 세라마이드NP, 글리세린, 카프릴릭/카프릭트라이글리세라이드, 코코-글루코사이드, 비사보롤",
+      howToUse: "1~2회 펌핑하여 마른 얼굴 또는 젖은 얼굴에 30~60초간 부드럽게 마사지한 뒤 미온수로 깨끗이 헹궈주세요.",
+    },
+    jp: {
+      skinType: "乾燥肌・普通肌・敏感肌",
+      ingredients: "水、カラスムギ穀粒エキス、セラミドNP、グリセリン、トリ(カプリル酸/カプリン酸)グリセリル、ココグルコシド、ビサボロール",
+      howToUse: "1〜2プッシュを手に取り、乾いた肌または濡れた肌に30〜60秒ほど円を描くようにやさしくなじませ、ぬるま湯で洗い流してください。",
+    },
+    zh: {
+      skinType: "干性、中性及敏感肌肤",
+      ingredients: "水、燕麦仁提取物、神经酰胺NP、甘油、辛酸/癸酸甘油三酯、椰油基葡糖苷、红没药醇",
+      howToUse: "取 1–2 泵于干脸或湿脸上轻柔打圈按摩 30–60 秒，再用温水彻底冲洗干净。",
+    },
+  },
+  4: {
+    id: {
+      skinType: "Kulit Normal, Kering & Kombinasi",
+      ingredients: "Aqua, Titanium Dioxide, Zinc Oxide, Niacinamide, Squalane, Hydrolyzed Hyaluronic Acid, Adenosine, Ekstrak Mutiara",
+      howToUse: "Tekan puff perlahan ke spons cushion dan tepuk merata dari bagian tengah wajah ke arah luar. Aplikasikan ulang sesuai kebutuhan.",
+    },
+    kr: {
+      skinType: "중성, 건성 & 복합성 피부",
+      ingredients: "정제수, 티타늄디옥사이드, 징크옥사이드, 나이아신아마이드, 스쿠알란, 하이드롤라이즈드하이알루로닉애씨드, 아데노신, 진주추출물",
+      howToUse: "퍼프에 적당량을 묻혀 얼굴 중앙에서 바깥쪽으로 가볍게 두드리듯 펴 발라주세요.",
+    },
+    jp: {
+      skinType: "普通肌・乾燥肌・混合肌",
+      ingredients: "水、酸化チタン、酸化亜鉛、ナイアシンアミド、スクワラン、加水分解ヒアルロン酸、アデノシン、真珠エキス",
+      howToUse: "パフに少量を取り、顔の中心から外側に向かって軽くたたくように均一になじませてください。",
+    },
+    zh: {
+      skinType: "中性、干性及混合性肌肤",
+      ingredients: "水、二氧化钛、氧化锌、烟酰胺、角鲨烷、水解透明质酸、腺苷、珍珠提取物",
+      howToUse: "用粉扑轻压气垫海绵，从面部中央向外轻拍均匀上妆；需要时可补涂以加强遮瑕与防晒。",
+    },
+  },
+  5: {
+    id: {
+      skinType: "Semua Jenis Kulit, Terutama Kulit Kering & Normal",
+      ingredients: "Caprylic/Capric Triglyceride, Squalane, Ekstrak Akar Peony (Paeonia Albiflora), Jojoba Seed Oil, Candelilla Wax, Vitamin E",
+      howToUse: "Oleskan langsung ke tulang pipi atau bibir lalu tepuk-tepuk perlahan dengan jari atau spons hingga menyatu alami.",
+    },
+    kr: {
+      skinType: "모든 피부 타입, 특히 건성 & 중성 피부",
+      ingredients: "카프릴릭/카프릭트라이글리세라이드, 스쿠알란, 작약뿌리추출물, 호호바씨오일, 칸데릴라왁스, 토코페롤(비타민E)",
+      howToUse: "볼이나 입술에 직접 가볍게 바른 뒤 손가락 끝이나 퍼프로 두드려 자연스럽게 블렌딩해 주세요.",
+    },
+    jp: {
+      skinType: "すべての肌質（特に乾燥肌・普通肌）",
+      ingredients: "トリ(カプリル酸/カプリン酸)グリセリル、スクワラン、シャクヤク根エキス、ホホバ種子油、キャンデリラロウ、ビタミンE",
+      howToUse: "頬の高い位置や唇に直接すべらせ、清潔な指先やスポンジでやさしくたたき込んでなじませてください。",
+    },
+    zh: {
+      skinType: "所有肤质，尤其适合干性与中性肌肤",
+      ingredients: "辛酸/癸酸甘油三酯、角鲨烷、芍药根提取物、霍霍巴籽油、小烛树蜡、维生素E",
+      howToUse: "直接轻涂于苹果肌或双唇，再用干净的指腹或美妆蛋轻拍晕染至自然贴合。",
+    },
+  },
+  6: {
+    id: {
+      skinType: "Kulit Berminyak, Kombinasi, Sensitif & Berjerawat",
+      ingredients: "Aqua, 5x Ceramide Complex (NP, AP, EOP, NS, EOS), Squalane, Betaine, Panthenol, Madecassoside, Sodium Hyaluronate",
+      howToUse: "Ambil secukupnya sebagai langkah terakhir perawatan kulit pagi dan malam hari. Ratakan lembut ke seluruh wajah dan leher.",
+    },
+    kr: {
+      skinType: "지성, 복합성, 민감성 & 트러블 피부",
+      ingredients: "정제수, 5중 세라마이드 콤플렉스, 스쿠알란, 베타인, 판테놀, 마데카소사이드, 소듐하이알루로네이트",
+      howToUse: "아침저녁 스킨케어 마지막 단계에서 적당량을 덜어 얼굴과 목 전체에 부드럽게 펴 발라주세요.",
+    },
+    jp: {
+      skinType: "脂性肌・混合肌・敏感肌・ニキビができやすい肌",
+      ingredients: "水、5種セラミド複合体、スクワラン、ベタイン、パンテノール、マデカッソシド、ヒアルロン酸Na",
+      howToUse: "朝晩のスキンケアの最後にパール粒大を手に取り、顔全体から首元にかけてやさしくなじませてください。",
+    },
+    zh: {
+      skinType: "油性、混合性、敏感及易长痘肌肤",
+      ingredients: "水、5重神经酰胺复合物、角鲨烷、甜菜碱、泛醇、羟基积雪草苷、透明质酸钠",
+      howToUse: "早晚护肤最后一步取适量涂抹于面部及颈部，轻柔推开至完全吸收。",
+    },
+  },
+  7: {
+    id: {
+      skinType: "Semua Jenis Kulit, Termasuk Kulit Sensitif & Kusam",
+      ingredients: "Aqua, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ekstrak Centella Asiatica, Niacinamide, Ekstrak Bekatul Beras",
+      howToUse: "Oleskan sebanyak dua ruas jari ke wajah dan leher 15 menit sebelum beraktivitas di luar ruangan sebagai langkah akhir skincare pagi.",
+    },
+    kr: {
+      skinType: "민감성 및 칙칙한 피부를 포함한 모든 피부 타입",
+      ingredients: "정제수, 에칠헥실트리아존, 비스-에칠헥실옥시페놀메톡시페닐트리아진, 병풀추출물, 나이아신아마이드, 쌀겨추출물",
+      howToUse: "아침 스킨케어 마지막 단계에서 외출 15분 전 얼굴과 목에 충분히 펴 발라주세요. 2~3시간마다 덧바르는 것을 권장합니다.",
+    },
+    jp: {
+      skinType: "敏感肌・くすみが気になる肌を含むすべての肌質",
+      ingredients: "水、エチルヘキシルトリアゾン、ビスエチルヘキシルオキシフェノールメトキシフェニルトリアジン、ツボクサエキス、ナイアシンアミド、コメヌカエキス",
+      howToUse: "朝のスキンケアの最後に、外出15分前を目安に顔と首にムラなくのばしてください。2〜3時間おきに塗り直すのがおすすめです。",
+    },
+    zh: {
+      skinType: "所有肤质，包括敏感肌与暗沉肌肤",
+      ingredients: "水、乙基己基三嗪酮、双-乙基己氧苯酚甲氧苯基三嗪、积雪草提取物、烟酰胺、稻糠提取物",
+      howToUse: "作为晨间护肤最后一步，出门前 15 分钟取两指用量均匀涂抹于面部及颈部，建议每 2–3 小时补涂一次。",
+    },
+  },
+  8: {
+    id: {
+      skinType: "Kulit Berminyak, Kombinasi & Normal",
+      ingredients: "Silica, Mica, Serica (Silk Powder), Zinc Stearate, Squalane, Minyak Buah Rosa Canina, Tocopherol",
+      howToUse: "Ambil sedikit bedak dengan puff atau kuas lembut, ketuk kelebihannya, lalu tekan ringan di area T-zone dan bawah mata.",
+    },
+    kr: {
+      skinType: "지성, 복합성 & 중성 피부",
+      ingredients: "실리카, 마이카, 실크파우더, 징크스테아레이트, 스쿠알란, 로즈힙열매오일, 토코페롤",
+      howToUse: "퍼프나 브러시에 소량을 취해 여분의 가루를 털어낸 뒤 T존과 눈가 위주로 가볍게 눌러 마무리하세요.",
+    },
+    jp: {
+      skinType: "脂性肌・混合肌・普通肌",
+      ingredients: "シリカ、マイカ、シルクパウダー、ステアリン酸亜鉛、スクワラン、カニナバラ果実油、トコフェロール",
+      howToUse: "パフまたはブラシに少量をとり、余分な粉を落としてからTゾーンや目の下に軽く押さえるようにのせてください。",
+    },
+    zh: {
+      skinType: "油性、混合性及中性肌肤",
+      ingredients: "硅石、云母、蚕丝粉、硬脂酸锌、角鲨烷、狗牙蔷薇果油、生育酚",
+      howToUse: "使用粉扑或蓬松散粉刷蘸取少量蜜粉，抖掉余粉后轻按于 T 区与眼下部位定妆。",
+    },
+  },
+  9: {
+    id: {
+      skinType: "Bibir Kering, Mengelupas & Sensitif",
+      ingredients: "Shea Butter, Ekstrak Bunga Chamomile, Vitamin E, Murumuru Butter, Sweet Almond Oil",
+      howToUse: "Gunakan spatula untuk mengoleskan lapisan tebal ke bibir bersih sebelum tidur. Usap lembut dengan tisu lembap di pagi hari.",
+    },
+    kr: {
+      skinType: "건조하고 각질이 일어나며 민감한 입술",
+      ingredients: "시어버터, 캐모마일꽃추출물, 비타민E, 무루무루버터, 스위트아몬드오일",
+      howToUse: "잠자리에 들기 전 스패출러를 이용해 깨끗한 입술에 도톰하게 바르고, 다음 날 아침 젖은 티슈로 부드럽게 닦아내세요.",
+    },
+    jp: {
+      skinType: "乾燥・荒れやすい敏感な唇",
+      ingredients: "シア脂、カミツレ花エキス、ビタミンE、ムルムル脂、アーモンド油",
+      howToUse: "お休み前にスパチュラで清潔な唇にたっぷり塗り、翌朝濡らしたティッシュなどでやさしく拭き取ってください。",
+    },
+    zh: {
+      skinType: "干燥、起皮及敏感双唇",
+      ingredients: "牛油果树果脂（乳木果油）、母菊花提取物、维生素E、星实棕榈籽脂、甜扁桃油",
+      howToUse: "睡前使用附带小挖棒取适量厚涂于洁净双唇，次日清晨用湿润纸巾轻拭即可。",
+    },
+  },
+  10: {
+    id: {
+      skinType: "Semua Jenis Mata, Aman untuk Mata Sensitif & Pengguna Lensa Kontak",
+      ingredients: "Aqua, Acrylates Copolymer, Carnauba Wax, Panthenol (Pro-Vitamin B5), Biotin, Ekstrak Daun Teh Hijau, Iron Oxides",
+      howToUse: "Sapukan sikat ramping dari pangkal bulu mata ke arah ujung dengan gerakan zig-zag perlahan. Mudah dibersihkan dengan air hangat.",
+    },
+    kr: {
+      skinType: "모든 눈매, 민감한 눈 및 콘택트렌즈 착용자 사용 가능",
+      ingredients: "정제수, 아크릴레이트코폴리머, 카나우바왁스, 판테놀(프로비타민B5), 비오틴, 녹차추출물, 산화철",
+      howToUse: "슬림 브러시를 속눈썹 뿌리부터 끝까지 지그재그로 쓸어 올리듯 발라주세요. 미온수로 손쉽게 클렌징됩니다.",
+    },
+    jp: {
+      skinType: "すべての目元（敏感な目元・コンタクトレンズ装用者にも安心）",
+      ingredients: "水、アクリレーツコポリマー、カルナウバロウ、パンテノール、ビオチン、チャ葉エキス、酸化鉄",
+      howToUse: "極細ブラシをまつ毛の根元から毛先に向かって左右に小刻みに動かしながら塗布してください。ぬるま湯で簡単にオフできます。",
+    },
+    zh: {
+      skinType: "所有眼部适用，敏感眼及隐形眼镜佩戴者亦可安心使用",
+      ingredients: "水、丙烯酸（酯）类共聚物、巴西棕榈树蜡、泛醇（维生素B5原）、生物素、茶叶提取物、氧化铁类",
+      howToUse: "用纤细刷头从睫毛根部向上以 Z 字形轻刷；卸妆时使用温水即可轻松卸除。",
+    },
+  },
+  11: {
+    id: {
+      skinType: "Kulit Berminyak, Berjerawat, Mudah Kemerahan & Kombinasi",
+      ingredients: "Air Daun Teh Hijau Jeju (78%), Panthenol, Beta-Glucan, Ekstrak Centella Asiatica, Dipotassium Glycyrrhizate",
+      howToUse: "Tuang beberapa tetes ke telapak tangan atau kapas setelah mencuci wajah, lalu tepuk lembut ke seluruh wajah dan leher.",
+    },
+    kr: {
+      skinType: "지성, 트러블성, 홍조가 잦은 피부 & 복합성 피부",
+      ingredients: "제주 녹차수(78%), 판테놀, 베타-글루칸, 병풀추출물, 다이포타슘글리시리제이트",
+      howToUse: "세안 후 손바닥이나 화장솜에 적당량을 덜어 얼굴과 목에 부드럽게 두드리며 흡수시켜 주세요.",
+    },
+    jp: {
+      skinType: "脂性肌・ニキビ肌・赤みが出やすい肌・混合肌",
+      ingredients: "チャ葉水(チェジュ島産78%)、パンテノール、β-グルカン、ツボクサエキス、グリチルリチン酸2K",
+      howToUse: "朝晩の洗顔後、手のひらまたはコットンに適量を取り、顔と首にやさしく押し込むようになじませてください。",
+    },
+    zh: {
+      skinType: "油性、痘痘肌、易泛红及混合性肌肤",
+      ingredients: "济州岛绿茶水(78%)、泛醇、β-葡聚糖、积雪草提取物、甘草酸二钾",
+      howToUse: "洁面后倒取数滴于掌心或化妆棉，早晚轻拍按压于面部与颈部肌肤。",
+    },
+  },
+  12: {
+    id: {
+      skinType: "Semua Jenis Kulit & Kelopak Mata, Teruji Dermatologis",
+      ingredients: "Mica Bebas Talc, Boron Nitride, Squalane, Ekstrak Bunga Mawar, Jojoba Esters, Synthetic Fluorphlogopite, Pigmen Mineral",
+      howToUse: "Sapukan warna matte lembut di lipatan kelopak mata dengan kuas baur, lalu tap shimmer champagne di tengah kelopak dengan jari.",
+    },
+    kr: {
+      skinType: "모든 피부 및 눈꺼풀 타입, 피부과 & 안과 테스트 완료",
+      ingredients: "탤크 프리 마이카, 보론나이트라이드, 스쿠알란, 장미꽃추출물, 호호바에스터, 합성플루오르플로고파이트, 미네랄 피그먼트",
+      howToUse: "블렌딩 브러시로 부드러운 매트 컬러를 눈두덩이에 펴 바른 뒤, 샴페인 쉬머 컬러를 손가락으로 눈 중앙에 톡톡 얹어주세요.",
+    },
+    jp: {
+      skinType: "すべての肌・まぶたタイプ（皮膚科・眼科テスト済み）",
+      ingredients: "タルクフリーマイカ、窒化ホウ素、スクワラン、バラ花エキス、ホホバエステル、合成フルオロフロゴパイト、ミネラル色素",
+      howToUse: "ブラシで柔らかなマットカラーをアイホール全体にぼかし、仕上げにシャンパンシマーを指でまぶたの中央にのせてください。",
+    },
+    zh: {
+      skinType: "所有肤质与眼部肌肤适用，经过皮肤科及眼科测试",
+      ingredients: "无滑石粉云母、氮化硼、角鲨烷、玫瑰花提取物、霍霍巴酯类、合成氟金云母、矿物色素",
+      howToUse: "先用晕染刷蘸取柔和哑光色扫于眼窝，再用指腹点涂香槟微闪色于眼皮中央提亮。",
+    },
+  },
+};
+
 export function getLocalizedProduct(product, lang) {
   if (!product) return product;
   const override = PRODUCT_TRANSLATIONS[product.id]?.[lang];
-  if (!override) return product;
+  const specsOverride = PRODUCT_SPECS_TRANSLATIONS[product.id]?.[lang];
+  if (!override && !specsOverride) return product;
   return {
     ...product,
-    title: override.title || product.title,
-    category: override.category || product.category,
-    description: override.description || product.description,
+    title: override?.title || product.title,
+    category: override?.category || product.category,
+    description: override?.description || product.description,
+    skinType: specsOverride?.skinType || product.skinType,
+    ingredients: specsOverride?.ingredients || product.ingredients,
+    howToUse: specsOverride?.howToUse || product.howToUse,
   };
 }
 

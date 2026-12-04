@@ -6,6 +6,10 @@ import { formatRupiah } from "../../data/products.js";
 const EMPTY_PRODUCT_FORM = {
   title: "",
   category: "skincare",
+  volume: "30 ml",
+  skinType: "All Skin Types",
+  ingredients: "",
+  howToUse: "",
   price: 20,
   stock: 10,
   rating: 4.8,
@@ -165,12 +169,76 @@ export default function Products() {
             <textarea
               id="new-desc"
               name="description"
-              rows="3"
+              rows="2"
               className="form-input"
               placeholder="Deskripsi singkat manfaat dan kandungan produk..."
               value={form.description}
               onChange={handleFormChange}
             />
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label" htmlFor="new-volume">
+                Ukuran / Volume (ml / g)
+              </label>
+              <input
+                id="new-volume"
+                name="volume"
+                type="text"
+                className="form-input"
+                placeholder="30 ml"
+                value={form.volume}
+                onChange={handleFormChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label" htmlFor="new-skintype">
+                Cocok Untuk Tipe Kulit
+              </label>
+              <input
+                id="new-skintype"
+                name="skinType"
+                type="text"
+                className="form-input"
+                placeholder="All Skin Types, Sensitive Skin"
+                value={form.skinType}
+                onChange={handleFormChange}
+              />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label className="form-label" htmlFor="new-ingredients">
+                Ingredients
+              </label>
+              <textarea
+                id="new-ingredients"
+                name="ingredients"
+                rows="2"
+                className="form-input"
+                placeholder="Niacinamide, Hyaluronic Acid, ..."
+                value={form.ingredients}
+                onChange={handleFormChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label" htmlFor="new-how">
+                Cara Pemakaian
+              </label>
+              <textarea
+                id="new-how"
+                name="howToUse"
+                rows="2"
+                className="form-input"
+                placeholder="Aplikasikan merata pada wajah..."
+                value={form.howToUse}
+                onChange={handleFormChange}
+              />
+            </div>
           </div>
 
           <div className="admin-form-actions">

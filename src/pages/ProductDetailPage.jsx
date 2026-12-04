@@ -39,8 +39,20 @@ export default function ProductDetailPage({ onAddToCart }) {
     );
   }
 
-  const { title, price, stock, thumbnail, images, category, rating, description } =
-    product;
+  const {
+    title,
+    price,
+    stock,
+    thumbnail,
+    images,
+    category,
+    rating,
+    description,
+    volume,
+    skinType,
+    ingredients,
+    howToUse,
+  } = product;
   const galleryImages =
     Array.isArray(images) && images.length > 0 ? images : [thumbnail];
 
@@ -117,6 +129,43 @@ export default function ProductDetailPage({ onAddToCart }) {
 
           <p className="detail-price">{formatPrice(price)}</p>
           <p className="detail-description">{description}</p>
+
+          {(volume || skinType || ingredients || howToUse) && (
+            <div className="detail-specs-card">
+              {volume && (
+                <div className="detail-spec-item">
+                  <span className="detail-spec-label">
+                    {t.product.volumeLabel}
+                  </span>
+                  <p className="detail-spec-value">{volume}</p>
+                </div>
+              )}
+              {skinType && (
+                <div className="detail-spec-item">
+                  <span className="detail-spec-label">
+                    {t.product.skinTypeLabel}
+                  </span>
+                  <p className="detail-spec-value">{skinType}</p>
+                </div>
+              )}
+              {ingredients && (
+                <div className="detail-spec-item">
+                  <span className="detail-spec-label">
+                    {t.product.ingredientsLabel}
+                  </span>
+                  <p className="detail-spec-value">{ingredients}</p>
+                </div>
+              )}
+              {howToUse && (
+                <div className="detail-spec-item">
+                  <span className="detail-spec-label">
+                    {t.product.howToUseLabel}
+                  </span>
+                  <p className="detail-spec-value">{howToUse}</p>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="detail-actions">
             <div className="qty-stepper" aria-label="Quantity selector">

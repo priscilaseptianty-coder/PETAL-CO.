@@ -5,7 +5,8 @@ import { getLocalizedProduct } from "../data/localizedContent.js";
 export default function ProductCard({ product, onAddToCart }) {
   const { lang, t, formatPrice } = useLanguage();
   const localized = getLocalizedProduct(product, lang);
-  const { id, title, price, stock, thumbnail, category, rating } = localized;
+  const { id, title, price, stock, thumbnail, category, rating, volume } =
+    localized;
 
   let stockLabel = t.product.available;
   let badgeClass = "badge--available";
@@ -25,7 +26,10 @@ export default function ProductCard({ product, onAddToCart }) {
       </Link>
 
       <div className="product-body">
-        <span className="product-category">{category}</span>
+        <span className="product-category">
+          {category}
+          {volume ? ` · ${volume}` : ""}
+        </span>
         <h2 className="product-title" title={title}>
           <Link to={`/product/${id}`} className="product-title-link">
             {title}

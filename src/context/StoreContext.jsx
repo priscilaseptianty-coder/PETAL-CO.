@@ -217,6 +217,12 @@ function loadInitialState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      const mergedProducts = Array.isArray(parsed.products)
+        ? parsed.products.map((p) => {
+            const def = INITIAL_PRODUCTS.find((d) => d.id === p.id);
+            return def ? { ...def, ...p } : p;
+          })
+        : INITIAL_PRODUCTS;
       const mergedFaqs = Array.isArray(parsed.faqs)
         ? parsed.faqs.map((f) => {
             const def = DEFAULT_FAQS.find((d) => d.id === f.id);
@@ -230,9 +236,7 @@ function loadInitialState() {
           })
         : DEFAULT_TESTIMONIALS;
       return {
-        products: Array.isArray(parsed.products)
-          ? parsed.products
-          : INITIAL_PRODUCTS,
+        products: mergedProducts,
         articles: Array.isArray(parsed.articles)
           ? parsed.articles
           : INITIAL_ARTICLES,
